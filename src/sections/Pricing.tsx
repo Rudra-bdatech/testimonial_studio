@@ -26,7 +26,7 @@ export function Pricing() {
   });
   return (
     <section className="pricing" id="pricing" aria-labelledby="pricing-title">
-      <Intro id="pricing-title" className="split" title="Simple pricing">Start free. Upgrade only if you want to remove our small badge or need more.</Intro>
+      <Intro id="pricing-title" title="Simple pricing">Start free. Upgrade only if you want to remove our small badge or need more.</Intro>
       <div className="sheet" ref={ref}>
         {/* Phones and tablets show one plan at a time. Plain radios and CSS, so it works before React loads. */}
         <fieldset className="plan-tabs">

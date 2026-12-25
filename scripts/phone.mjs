@@ -8,7 +8,7 @@ const [out = '.shots', ...sizes] = process.argv.slice(2);
 await mkdir(out, { recursive: true });
 const stops = [
   ['.hero', 0], ['.demo', 0], ['.widget', 0], ['.how-track', 0.05, 1], ['.how-track', 0.5, 1], ['.how-track', 0.97, 1],
-  ['.shops', 0, 1], ['.shops', 0.5, 1], ['.shops', 0.97, 1], ['.trust', 0.02, 1], ['.trust', 0.6, 1],
+  ['.services', 0], ['.trust', 0.02, 1], ['.trust', 0.6, 1],
   ['.inbox', 0], ['.letter', 0], ['.pricing', 0], ['.faq', 0], ['.start', 0], ['.contact', 0],
 ];
 const browser = await puppeteer.launch({ executablePath: Launcher.getInstallations()[0], headless: true });

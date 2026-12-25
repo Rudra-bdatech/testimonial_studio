@@ -1,4 +1,4 @@
-/** Every word on the page. Copy is carried over unchanged from testimonials.bdatech.in. */
+/** Every word on the page. Carried over from testimonials.bdatech.in; only words that named a product shop now name a service. */
 export const APP = (import.meta.env.VITE_APP_ORIGIN as string | undefined) ?? 'https://testimonials.bdatech.in';
 
 export const links = {
@@ -42,7 +42,7 @@ export const languages = {
 export type Lang = keyof typeof languages;
 
 export const examples = [
-  { name: 'Anita Kulkarni', initials: 'AK', title: 'Regular customer (example)', quote: 'They remember my order every time I walk in. The best kaju katli in Pune, and always fresh.' },
+  { name: 'Anita Kulkarni', initials: 'AK', title: 'Regular customer (example)', quote: 'They remember my style every time I walk in. The best haircut in Pune, and always fresh.' },
   { name: 'Dr. Ramesh Nair', initials: 'DN', title: 'Patient, Kochi (example)', quote: 'The clinic explained everything clearly and never rushed us. My mother felt at ease from the first visit.' },
   { name: 'Farhan Shaikh', initials: 'FS', title: 'Wedding order (example)', quote: 'Stitched on time for the wedding, and the fit was perfect. My whole family now goes to them.' },
 ];
@@ -94,7 +94,7 @@ export const notes = [
   { id: 'star', term: 'Favourites', text: 'Star your best ones and show only those if you like.' },
   { id: 'mood', term: 'Customer mood', text: 'Each one is marked happy, neutral or unhappy, so problems stand out.' },
   { id: 'source', term: 'Checked source', text: 'Imported reviews show where they came from, with a public proof page.' },
-  { id: 'tags', term: 'Tags', text: 'Group testimonials by product or service, like Sweets or Catering.' },
+  { id: 'tags', term: 'Tags', text: 'Group testimonials by product or service, like Lighting or Catering.' },
   { id: 'actions', term: 'Approve or archive', text: 'One click puts it on your website. Archive hides it without deleting.' },
 ];
 

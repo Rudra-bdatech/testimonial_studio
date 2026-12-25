@@ -1,6 +1,6 @@
 // Production-like static server: compression and cache headers, as a CDN would send.
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 
@@ -13,8 +13,9 @@ createServer(async (req, res) => {
   const accept = req.headers['accept-encoding'] ?? '';
   const enc = ['.html', '.js', '.svg', '.txt', '.xml'].includes(ext) ? (accept.includes('br') ? 'br' : accept.includes('gzip') ? 'gzip' : '') : '';
   try {
-    const key = path + enc;
-    if (process.env.NO_CACHE || !cache.has(key)) {
+    // The change time is part of the key, so a new build shows up without a restart.
+    const key = `${path}|${enc}|${(await stat(join('dist', path))).mtimeMs}`;
+    if (!cache.has(key)) {
       const raw = await readFile(join('dist', path));
       cache.set(key, enc === 'br' ? brotliCompressSync(raw) : enc ? gzipSync(raw) : raw);
     }

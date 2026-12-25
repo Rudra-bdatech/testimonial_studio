@@ -69,7 +69,7 @@ export function Widget() {
 
   return (
     <section className="widget" ref={ref} aria-labelledby="widget-title">
-      <Intro id="widget-title" title="See it on your website">Pick a design and your colours. Change anything later, and your website updates by itself.</Intro>
+      <Intro id="widget-title" className="split" title="See it on your website">Pick a design and your colours. Change anything later, and your website updates by itself.</Intro>
       <div className="window-3d">
         <div className={`window${classic ? ' classic' : ''}`} style={vars({
           '--w-bg': bg.bg, '--w-card': bg.card, '--w-text': bg.text, '--w-sub': bg.sub,

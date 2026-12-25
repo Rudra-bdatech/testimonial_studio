@@ -11,7 +11,7 @@ await mkdir(out, { recursive: true });
 const stops = [
   ['hero', '#root', 'at', 0], ['try-in', '.demo', 'nav', 0.45], ['try', '.demo', 'nav', 0], ['widget', '.widget', 'nav', 0],
   ['how-0', '.how-track', 'pin', 0.08], ['how-1', '.how-track', 'pin', 0.52], ['how-2', '.how-track', 'pin', 0.95],
-  ['shops-0', '.shops', 'pin', 0], ['shops-1', '.shops', 'pin', 0.68], ['shops-2', '.shops', 'pin', 0.97], ['trust', '.trust', 'pin', 0.4],
+  ['services-in', '.services', 'nav', 0.5], ['services', '.services', 'nav', 0], ['trust', '.trust', 'pin', 0.4],
   ['inbox-in', '.inbox', 'nav', 0.4], ['inbox', '.inbox', 'nav', 0], ['letter', '.letter', 'nav', 0], ['pricing', '.pricing', 'nav', 0], ['faq', '.faq', 'nav', 0],
   ['start', '.start', 'nav', 0], ['contact', '.contact', 'nav', 0.2],
 ];

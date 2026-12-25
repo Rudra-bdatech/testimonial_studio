@@ -1,21 +1,22 @@
 import { useRef, useState } from 'react';
+import { Van } from '../art';
 import { languages, type Lang } from '../content';
 import { prefersStill, useScrollProgress } from '../motion';
-import { Star } from '../ui';
+import { Star, vars } from '../ui';
 
-const DEMO = { name: 'Priya Deshpande', quote: 'Your laddoos were the best thing at our wedding.' };
+const DEMO = { name: 'Priya Deshpande', quote: 'Your team was the best thing at our wedding.' };
 
 export function Try() {
   const stage = useRef<HTMLElement>(null);
   const nameField = useRef<HTMLInputElement>(null);
   const quoteField = useRef<HTMLTextAreaElement>(null);
   const demo = useRef<'waiting' | 'playing' | 'done'>('waiting');
-  const [shop, setShop] = useState('Sharma Sweets');
+  const [shop, setShop] = useState('Sharma Events');
   const [lang, setLang] = useState<Lang>('en');
   const [rating, setRating] = useState(5);
   const [sent, setSent] = useState(false);
   const t = languages[lang];
-  const shopName = shop.trim() || 'Sharma Sweets';
+  const shopName = shop.trim() || 'Sharma Events';
 
   // The first time the phone settles, it fills itself in. Any touch hands it over to the visitor.
   const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -58,8 +59,8 @@ export function Try() {
   return (
     <section className="demo" ref={stage} aria-label="Try it">
           <div className="try">
-            <label htmlFor="shop">Try it: type your shop's name</label>
-            <input id="shop" type="text" value={shop} maxLength={40} autoComplete="off" onChange={(e) => setShop(e.target.value)} />
+            <label htmlFor="business">Try it: type your business name</label>
+            <input id="business" type="text" value={shop} maxLength={40} autoComplete="off" onChange={(e) => setShop(e.target.value)} />
             <fieldset className="langs">
               <legend className="sr">Form language</legend>
               {(Object.keys(languages) as Lang[]).map((id) => (
@@ -71,6 +72,8 @@ export function Try() {
             </fieldset>
             <p>This is the form your customers get. It opens on any phone.</p>
           </div>
+      {/* The typed name is painted on the van, as large as it fits */}
+      <div className="road" aria-hidden="true"><div className="van"><Van /><p className="van-name" style={vars({ '--len': Math.max(6, [...shopName].length) })}>{shopName}</p></div></div>
       <div className="demo-stage">
           <div className="phone-tilt">
             <div className="phone">

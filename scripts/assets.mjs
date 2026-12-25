@@ -17,10 +17,10 @@ const jobs = Object.entries(photos).flatMap(([name, src]) =>
   ),
 );
 
-const files = 'node_modules/@fontsource-variable/manrope/files/manrope-';
+const files = 'node_modules/@fontsource-variable/anek-latin/files/anek-latin-';
 const ascii = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
 const font = async (from, text, to) =>
   writeFile(to, await subsetFont(await readFile(`${files}${from}-wght-normal.woff2`), text, { targetFormat: 'woff2' }));
-jobs.push(font('latin', `${ascii}·–—‘’“”…©×`, 'public/fonts/manrope.woff2'));
-jobs.push(font('latin-ext', '₹', 'public/fonts/manrope-inr.woff2'));
+jobs.push(font('latin', `${ascii}·–—‘’“”…©×`, 'public/fonts/anek.woff2'));
+jobs.push(font('latin-ext', '₹', 'public/fonts/anek-inr.woff2'));
 await Promise.all(jobs);

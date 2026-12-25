@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { Van } from '../art';
 import { faqs, links } from '../content';
 import { useScrollProgress } from '../motion';
 import { Mark } from '../ui';
@@ -19,14 +20,11 @@ export function Start() {
   useScrollProgress(ref, { mode: 'enter', span: 0.95 });
   return (
     <section className="start" ref={ref} aria-labelledby="start-title">
-      <div className="start-bubble">
-        <div className="start-copy">
-          <h2 id="start-title">Start collecting today</h2>
-          <p>Free to start. No card needed.</p>
-          <a className="btn light" href={links.signup}>Start free</a>
-        </div>
+      <div className="start-copy">
+        <h2 id="start-title">Start collecting today</h2>
+        <div><p>Free to start. No card needed.</p><a className="btn" href={links.signup}>Start free</a></div>
       </div>
-      <svg className="start-tail" viewBox="0 0 60 60" aria-hidden="true"><path d="M0 0h60c-4 26-18 46-44 60C22 40 16 18 0 0Z" /></svg>
+      <div className="road" aria-hidden="true"><div className="van"><Van /><p className="van-brand"><Mark size={64} />Testimonial Studio</p></div></div>
     </section>
   );
 }

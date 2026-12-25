@@ -13,6 +13,7 @@ With `preview` running:
     npm run shots        # screenshots at key scroll positions
     node scripts/phone.mjs .shots 390x664   # every section on a phone, as contact sheets
     node scripts/flow.mjs .shots 390x844    # the page scrolled the way a visitor would
+    node scripts/og.mjs  # redraws public/og.jpg, the picture shown when the link is shared; build again after
     npm run lighthouse   # 3 mobile runs + 1 desktop (THEME=dark for the dark theme), reports in .lighthouse/
 
 ## Where things are

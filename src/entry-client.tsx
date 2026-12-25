@@ -2,12 +2,10 @@ import './styles.css';
 
 document.documentElement.classList.add('js');
 
-// The hero scene leans towards the pointer. Its cards sit nearer than the page, so they shift more.
+// The tools on the wall sway as the pointer passes.
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   addEventListener('pointermove', (e) => {
-    const scene = (e.target as Element).closest?.('.hero')?.querySelector<HTMLElement>('.scene');
-    scene?.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
-    scene?.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
+    (e.target as Element).closest?.('.hero')?.querySelector<HTMLElement>('.wall')?.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
   }, { passive: true });
 }
 

@@ -28,14 +28,13 @@ const suites = {
     const fetched = [];
     p.on('request', (r) => r.url().includes('/hydrate-') && fetched.push(r.url()));
     await p.reload({ waitUntil: 'networkidle0' });
-    ok('React waits for the visitor', !(await p.$eval('#shop', (e) => Object.keys(e).some((k) => k.startsWith('__react')))) && fetched.length === 1, `requests ${fetched.length}`);
-    const tilt = () => p.$eval('.scene-tilt', (e) => getComputedStyle(e).transform);
-    await wait(1500); const before = await tilt();
-    await p.mouse.move(200, 300); await p.mouse.move(1200, 700); await wait(700);
-    ok('hero leans towards the pointer', (await tilt()) !== before);
-    await to(p, '#shop');
-    await p.click('#shop', { count: 3 }); await p.type('#shop', 'Rao Textiles');
-    ok('shop name flows into form', (await text(p, '.form-shop')) === 'Rao Textiles' && (await text(p, '.consent')).includes('Rao Textiles'), await text(p, '.form-shop'));
+    ok('React waits for the visitor', !(await p.$eval('#business', (e) => Object.keys(e).some((k) => k.startsWith('__react')))) && fetched.length === 1, `requests ${fetched.length}`);
+    await wait(2500);
+    ok('the first screen shows a review for each tool', (await p.$$eval('.hang', (els) => els.filter((e) => e.querySelector('.tool') && e.querySelector('.tag').offsetHeight).length)) === 3);
+    await to(p, '#business');
+    await p.click('#business', { count: 3 }); await p.type('#business', 'Rao Physiotherapy');
+    ok('business name is painted on the van', (await text(p, '.van-name')) === 'Rao Physiotherapy' && (await p.$eval('.van-name', (e) => e.scrollWidth <= e.clientWidth + 1)));
+    ok('business name flows into form', (await text(p, '.form-shop')) === 'Rao Physiotherapy' && (await text(p, '.consent')).includes('Rao Physiotherapy'), await text(p, '.form-shop'));
     for (const [l, t] of [['hi', 'आपका अनुभव'], ['mr', 'तुमचा अनुभव'], ['ta', 'உங்கள் கருத்து'], ['en', 'Your testimonial']]) {
       await p.click(`.langs label[lang=${l}] span`);
       ok(`language ${l}`, (await text(p, '.form-title')) === t);
@@ -66,12 +65,12 @@ const suites = {
   },
   async how() {
     const p = await open();
-    await p.$eval('.how-track', (e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY + 0.52 * (e.offsetHeight - innerHeight), behavior: 'instant' }));
+    await p.$eval('.how-track', (e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY + 0.5 * (e.offsetHeight - innerHeight), behavior: 'instant' }));
     await awake(p, '.how-track'); await wait(1500);
     ok('step 2 active', (await text(p, '.how-count')).includes('step 2 of 3'));
     await p.click('.t-actions button'); await wait(100);
-    ok('approve marks card', (await text(p, '.chip')) === 'Approved');
-    await wait(2600);
+    ok('approve marks card', (await text(p, '.chip')) === 'Approved' && (await p.$('.stamp.down')) !== null);
+    await wait(3600);
     ok('approve travels to website', (await text(p, '.how-count')).includes('step 3 of 3'));
   },
   async anchors() {
@@ -108,9 +107,9 @@ const suites = {
     const bg = () => p.$eval('body', (e) => getComputedStyle(e).backgroundColor);
     ok('follows system light', (await bg()) === 'rgb(255, 255, 255)');
     await p.click('[data-theme-toggle]'); await wait(900);
-    ok('toggle to dark', (await bg()) === 'rgb(8, 9, 9)' && (await p.$eval('[data-theme-toggle]', (e) => e.ariaPressed)) === 'true');
+    ok('toggle to dark', (await bg()) === 'rgb(10, 18, 48)' && (await p.$eval('[data-theme-toggle]', (e) => e.ariaPressed)) === 'true');
     await p.reload({ waitUntil: 'networkidle0' });
-    ok('choice is remembered', (await bg()) === 'rgb(8, 9, 9)');
+    ok('choice is remembered', (await bg()) === 'rgb(10, 18, 48)');
     const s = await (await browser.createBrowserContext()).newPage();
     await s.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
     await s.goto(url, { waitUntil: 'networkidle0' });
@@ -151,37 +150,39 @@ const suites = {
       await wait(500);
       const over = await p.evaluate((vh) => {
         const out = [];
-        for (const s of document.querySelectorAll('.hero, .demo, .widget, .inbox, .letter, .pricing, .faq, .start'))
+        for (const s of document.querySelectorAll('.hero, .demo, .widget, .services, .inbox, .letter, .pricing, .faq, .start'))
           if (s.offsetHeight > vh - 63) out.push(`${s.className} +${Math.round(s.offsetHeight - vh + 64)}`);
         // Pinned scenes: their content must fit inside the pinned screen.
-        for (const [pin, ...parts] of [['.how-pin', '.how-left', '.how-stage'], ['.shops-pin', '.aside'], ['.trust-pin', '.intro', 'dd']]) {
-          if (getComputedStyle(document.querySelector(pin)).position !== 'sticky') continue;
+        for (const [pin, ...parts] of [['.n0', '.step-text', '.chat'], ['.n1', '.step-text', '.slip'], ['.n2', '.step-text', '.site'], ['.trust-pin', '.intro', 'dd']]) {
+          if (getComputedStyle(document.querySelector(pin)).position === 'static') continue;
+          // Each step is measured where the visitor reads it: slid fully in.
+          const at = { '.n0': 0.08, '.n1': 0.5, '.n2': 0.92 }[pin];
+          if (at) document.querySelector('.how-track').style.setProperty('--p', at);
           const box = document.querySelector(pin).getBoundingClientRect();
           for (const part of parts) {
             const r = document.querySelector(`${pin} ${part}`).getBoundingClientRect();
-            if (r.bottom > box.bottom + 1 || r.top < box.top + 60) out.push(`${pin} ${part}`);
+            if (r.bottom > box.bottom + 1 || r.top < box.top - 1) out.push(`${pin} ${part}`);
           }
         }
+        const head = document.querySelector('.how .intro').getBoundingClientRect(), first = document.querySelector('.n0 .step-text').getBoundingClientRect();
+        if (first.top < head.bottom) out.push(`how heading over step text ${Math.round(head.bottom - first.top)}`);
         return out;
       }, height);
       ok(`every section fits ${width}x${height}`, !over.length, over.join(', '));
     }
   },
   async photos() {
-    const p = await open(); await to(p, '.shops', 'start');
+    const p = await open(); await to(p, '.services', 'start');
     for (const [width, height] of [[1366, 650], [1920, 910], [1024, 700], [768, 1024], [390, 720], [360, 660]]) {
       await p.setViewport({ width, height }); await wait(300);
       const bad = [];
-      for (const [i, at] of [0, 0.5, 0.97].entries()) {
-        await p.$eval('.shops', (e, n) => scrollTo({ top: e.getBoundingClientRect().top + scrollY + n * (e.offsetHeight - innerHeight), behavior: 'instant' }), at);
+      for (const i of [0, 1, 2]) {
+        await p.evaluate((n) => { const s = document.querySelector('.services'); scrollTo({ top: s.getBoundingClientRect().top + scrollY - 64, behavior: 'instant' }); const f = document.querySelector(`.s${n}`); f.parentElement.scrollTo({ left: f.offsetLeft - 20, behavior: 'instant' }); }, i);
         await wait(1100);
         const why = await p.evaluate((n) => {
-          const r = document.querySelector(`.s${n} img`).getBoundingClientRect(), img = document.querySelector(`.s${n} img`);
-          const c = document.querySelector(`.s${n} figcaption`).getBoundingClientRect(), t = document.querySelector('.aside').getBoundingClientRect();
+          const img = document.querySelector(`.s${n} img`), r = img.getBoundingClientRect(), c = document.querySelector(`.s${n} figcaption`).getBoundingClientRect();
           const shape = Math.abs(r.width / r.height - img.getAttribute('width') / img.getAttribute('height')) > 0.02;
-          const cut = r.top < 64 || r.left < 0 || r.right > innerWidth || r.bottom > innerHeight;
-          const over = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
-          return [shape && 'cropped', cut && 'cut off', c.bottom > innerHeight && 'caption cut', over(c, r) && 'caption on photo', over(t, r) && 'text on photo', over(t, c) && 'text on caption'].filter(Boolean).join('+');
+          return [shape && 'cropped', (r.top < 64 || r.left < 0 || r.right > innerWidth || r.bottom > innerHeight) && 'cut off', c.bottom > innerHeight && 'caption cut', c.top < r.bottom && 'caption on photo'].filter(Boolean).join('+');
         }, i);
         if (why) bad.push(`photo ${i + 1}: ${why}`);
       }
@@ -196,7 +197,7 @@ const suites = {
         if (document.querySelector('.nav .btn').offsetHeight > 50) out.push('nav button wraps');
         // Words must stay inside the page margins; sideways-scrolling rows and drawings are exempt.
         for (const e of document.querySelectorAll('h1, h2, p, label, button, summary, td, th, .btn')) {
-          if (e.closest('[aria-hidden=true], .w-grid, .w-marquee, .notes, .how-stage, .window, .exploded, .shot, .trust, .start, .sr, .skip') || !e.offsetHeight) continue;
+          if (e.closest('[aria-hidden=true], .w-grid, .w-marquee, .notes, .step-art, .window, .exploded, .shot, .wall, .road, .trust, .sr, .skip') || !e.offsetHeight || !text(e)) continue;
           const words = document.createRange(); words.selectNodeContents(e);
           const r = e.matches('button, .btn') ? e.getBoundingClientRect() : words.getBoundingClientRect();
           if (r.left < pad - 1 || r.right > innerWidth - pad + 1) out.push(`"${text(e)}" ${Math.round(r.left)}-${Math.round(r.right)}`);

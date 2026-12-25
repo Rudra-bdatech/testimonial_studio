@@ -25,7 +25,7 @@ export function App() {
       </header>
       <main id="main">
         <Hero />
-        {['Try', 'Widget', 'HowItWorks', 'Shops', 'Trust', 'Inbox', 'Letter', 'Pricing'].map((n) => <Island key={n} name={n} />)}
+        {['Try', 'Widget', 'HowItWorks', 'Services', 'Trust', 'Inbox', 'Letter', 'Pricing'].map((n) => <Island key={n} name={n} />)}
         <Questions />
         <Island name="Start" /><Island name="Contact" />
       </main>
